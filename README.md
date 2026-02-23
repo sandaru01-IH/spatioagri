@@ -156,7 +156,30 @@ To configure:
 
 ## Deployment
 
-### Vercel (Recommended)
+### Netlify (Recommended for this project)
+
+1. **Connect Repository:**
+   - Go to [Netlify](https://www.netlify.com)
+   - Click "Add new site" → "Import an existing project"
+   - Connect to GitHub and select the `spatioagri` repository
+
+2. **Build Settings:**
+   - Build command: `npm run build`
+   - Publish directory: `.next`
+   - Netlify will automatically detect Next.js and use the `netlify.toml` configuration
+
+3. **Environment Variables (Optional):**
+   - If using Resend for contact form emails, add:
+     - `RESEND_API_KEY` = your_resend_api_key
+     - `CONTACT_EMAIL` = contact@spatioagri.com
+   - If not set, the contact form will log to console (works fine for demo)
+
+4. **Deploy:**
+   - Click "Deploy site"
+   - Netlify will build and deploy automatically
+   - Your site will be live at `https://your-site-name.netlify.app`
+
+### Vercel (Alternative)
 
 1. Push your code to GitHub/GitLab/Bitbucket
 2. Import the project in Vercel
@@ -166,7 +189,6 @@ To configure:
 ### Other Platforms
 
 The app can be deployed to any platform that supports Next.js:
-- Netlify
 - AWS Amplify
 - Railway
 - DigitalOcean App Platform
